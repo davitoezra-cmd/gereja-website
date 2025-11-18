@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Modern Church Website</title>
+<style>
+  /* ====== GLOBAL ====== */
+  body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background: #f7f7f7;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-weight: 700;
+  }
+
+  /* ====== HEADER HERO ====== */
+  header {
+    background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('hero.jpg') center/cover no-repeat;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+  }
+
+  header .content {
+    max-width: 700px;
+    animation: fadeIn 1.5s ease;
+  }
+
+  header h1 {
+    font-size: 3rem;
+    letter-spacing: 1px;
+  }
+
+  header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 25px;
+  }
+
+  button.main-btn {
+    padding: 12px 28px;
+    font-size: 16px;
+    border: none;
+    border-radius: 50px;
+    background: #ffd369;
+    color: #111;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  button.main-btn:hover {
+    background: #ffbd2f;
+    transform: translateY(-3px);
+  }
+
+  /* ====== SECTIONS ====== */
+  section {
+    padding: 80px 25px;
+    text-align: center;
+  }
+
+  #service h2 {
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+  }
+
+  #service p {
+    font-size: 1.1rem;
+    color: #666;
+  }
+
+  /* ====== MINISTRIES ====== */
+  .cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 40px;
+  }
+
+  .card {
+    width: 310px;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+  }
+
+  .card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .info {
+    padding: 20px;
+  }
+
+  .info h3 {
+    margin-bottom: 10px;
+    color: #222;
+  }
+
+  .info p {
+    color: #555;
+    font-size: 0.95rem;
+  }
+
+  /* ====== FOOTER ====== */
+  footer {
+    background: #222831;
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .social-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .btn-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    background: none;
+    padding: 0;
+  }
+
+  .btn-social img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    transition: 0.3s ease;
+  }
+
+  .btn-social img:hover {
+    transform: translateY(-4px) scale(1.08);
+  }
+
+  /* Brand glow */
+  .btn-social:nth-child(1):hover img { filter: drop-shadow(0 0 8px rgba(24,119,242,0.7)); }
+  .btn-social:nth-child(2):hover img { filter: drop-shadow(0 0 8px rgba(225,48,108,0.7)); }
+
+  /* Fade In Animation */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* ====== RESPONSIVE (MOBILE) ====== */
+  @media (max-width: 768px) {
+    header h1 {
+      font-size: 2.2rem;
+    }
+    header p {
+      font-size: 1rem;
+    }
+    section {
+      padding: 60px 20px;
+    }
+    .cards {
+      flex-direction: column;
+      align-items: center;
+    }
+    .card {
+      width: 90%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    header {
+      padding: 15px;
+    }
+    header h1 {
+      font-size: 1.9rem;
+    }
+    header p {
+      font-size: 0.95rem;
+    }
+    button.main-btn {
+      width: 100%;
+      padding: 14px 0;
+      font-size: 15px;
+      border-radius: 12px;
+    }
+    .info p {
+      font-size: 0.9rem;
+    }
+    footer p {
+      font-size: 0.95rem;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="content">
+    <h1>WELCOME TO OUR CHURCH</h1>
+    <p>A Place to Grow Faith, Build Community, and Find Purpose.</p>
+
+    <div id="authButtons">
+      <a href="login.html">
+        <button class="main-btn">Login / Register</button>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section id="service">
+  <h2>JOIN OUR SUNDAY SERVICE</h2>
+  <p>Every Sunday — 9:30 AM & 11:15 AM</p>
+</section>
+
+<section id="ministries">
+  <h2>OUR MINISTRIES</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <img src="kids.jpg" />
+      <div class="info">
+        <h3>Kids & Family</h3>
+        <p>A fun, safe, and loving environment where kids grow in Christ.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="students.jpg" />
+      <div class="info">
+        <h3>Students</h3>
+        <p>Helping young people build strong faith and lifelong friendships.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="college.jpg" />
+      <div class="info">
+        <h3>Young Adults</h3>
+        <p>A place to grow, connect, and discover God's purpose in life.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <h3>📍 Church Location</h3>
+  <p>Jl. Damai Sejahtera No. 21, Indonesia</p>
+
+  <div class="social-buttons">
+    <a href="https://facebook.com" target="_blank" class="btn-social">
+      <img src="fb.png" alt="Facebook" />
+    </a>
+    <a href="https://instagram.com" target="_blank" class="btn-social">
+      <img src="ig.png" alt="Instagram" />
+    </a>
+  </div>
+</footer>
+
+<script>
+// ==== LOGIN CHECK ====
+window.onload = function() {
+  let currentUser = localStorage.getItem("currentUser");
+  let authButtons = document.getElementById("authButtons");
+
+  if (currentUser) {
+      let user = JSON.parse(currentUser);
+      let dashboardUrl = (user.role === "admin") ? "admin_dashboard.html" : "user_dashboard.html";
+
+      authButtons.innerHTML = `
+        <a href="${dashboardUrl}">
+          <button class="main-btn" style="margin-right:10px;">Dashboard</button>
+        </a>
+        <button class="main-btn" onclick="logout()" style="background:#ff4d4d; color:white;">Logout</button>
+      `;
+  }
+};
+
+function logout() {
+  localStorage.removeItem("currentUser");
+  location.reload();
+}
+</script>
+
+</body>
+</html>

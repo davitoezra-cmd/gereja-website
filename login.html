@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<style>
+   /* ========== COLOR SCHEME ========== */
+/* Reset dan base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #fdfdfd 0%, #f6f1fc 100%);
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Center card styling */
+.center-card {
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+}
+
+.center-card h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #000000;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  font-weight: 300;
+}
+
+/* Card styling */
+.card {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  padding: 40px;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Form group styling */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #e1e5e9;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+  background: #f8f9fa;
+}
+
+.form-group input:focus {
+  border-color: #667eea;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+}
+
+.form-group input::placeholder {
+  color: #adb5bd;
+}
+
+/* Button styling */
+.btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #121214 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Link styling */
+.center-card p {
+  margin-top: 20px;
+  color: #000000;
+  font-size: 0.9rem;
+}
+
+.center-card p a {
+  color: #5023f5;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.center-card p a:hover {
+  color: #000000;
+  text-decoration: underline;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .center-card h1 {
+    font-size: 2rem;
+  }
+  .card {
+    padding: 30px 20px;
+  }
+  .form-group input {
+    padding: 12px;
+  }
+  .btn {
+    padding: 12px;
+  }
+}
+</style>
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+</head>
+<body>
+
+<div class="center-card">
+  <h1>Login</h1>
+
+  <section class="card">
+    <div class="form-group">
+      <input id="loginUser" placeholder="Username">
+    </div>
+    <div class="form-group">
+      <input id="loginPass" type="password" placeholder="Password">
+    </div>
+    <button class="btn" id="btnLogin">Login</button>
+  </section>
+
+  <p style="text-align:center;">
+    Belum punya akun?
+    <a href="registrasi.html">Register</a>
+  </p>
+</div>
+
+<script src="script.js"></script>
+<script>
+  document.getElementById("btnLogin").onclick = () => {
+    const u = loginUser.value.trim();
+    const p = loginPass.value;
+    loginSystem(u, p);
+  };
+</script>
+
+</body>
+</html>

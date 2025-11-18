@@ -1,0 +1,185 @@
+/* ========== COLOR THEME ========== */
+:root {
+  --bg: #f3f4f7;
+  --accent: #2b2f38;
+  --accent-light: #3a3f4c;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --radius: 12px;
+  --shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ========== GLOBAL ========== */
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Inter", system-ui, Arial;
+  margin: 0;
+  background: var(--bg);
+  color: #222;
+}
+
+/* ========== HEADER ========== */
+.header {
+  background: var(--accent);
+  color: #fff;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+/* ========== CONTAINER ========== */
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* ========== CARD ========== */
+.card {
+  background: var(--card);
+  padding: 22px;
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+}
+
+.card h2 {
+  margin-top: 0;
+  margin-bottom: 14px;
+  color: var(--accent);
+}
+
+/* ========== INPUTS & FORM ========== */
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #fafafa;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  background: #fff;
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(43, 47, 56, 0.2);
+}
+
+.form-group { margin: 12px 0; }
+
+/* ========== BUTTONS ========== */
+button.btn {
+  background: var(--accent);
+  padding: 11px 18px;
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button.btn:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+button.small {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+/* ========== MESSAGE LIST ========== */
+.message-list {
+  max-height: 350px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.message {
+  background: #fafafa;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border-left: 4px solid var(--accent);
+  transition: background 0.2s ease;
+}
+
+.message:hover {
+  background: #f0f0f0;
+}
+
+/* ========== TABLE STYLE ========== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+th {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+  padding: 12px;
+}
+
+td {
+  padding: 12px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+tr:hover td {
+  background: #f8f9fc;
+}
+
+/* ========== GRID (Simulasi Form) ========== */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ========== BADGE / ADMIN INFO ========== */
+#adminBadge {
+  padding: 6px 12px;
+  background: #4b5563;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-right: 10px;
+}
+
+/* ========== SMOOTH SCROLL & ANIMATION ========== */
+html {
+  scroll-behavior: smooth;
+}
+
+.card, input, button, textarea, select {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

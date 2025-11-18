@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pilih Halaman</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="center-card">
+    <h1>Halo, Selamat Datang!</h1>
+
+    <section class="card">
+      <p>Silakan pilih tujuan Anda:</p>
+
+      <button class="btn" onclick="location.href='index.html'">
+        🔹 Masuk ke Halaman Utama
+      </button>
+
+      <button class="btn" style="margin-top:12px;"
+              onclick="location.href='user_dashboard.html'">
+        🔹 Masuk ke Dashboard User
+      </button>
+    </section>
+
+    <button class="btn small" onclick="logout()" style="margin-top:12px;">
+      Logout
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

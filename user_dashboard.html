@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Dashboard Anggota</h1>
+    <div>
+      <span id="userBadge"></span>
+      <button class="btn small" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Permintaan Doa</h2>
+      <form id="prayerForm">
+        <div class="form-group">
+          <input type="text" id="doaName" placeholder="Nama Anda" required />
+        </div>
+        <div class="form-group">
+          <textarea id="doaContent" placeholder="Tulis permintaan doa Anda..." rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn">Kirim Permintaan</button>
+      </form>
+      <p id="prayerInfo" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>Riwayat Doa Saya</h2>
+      <div id="my-doa-list" class="message-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // page init
+    document.addEventListener('DOMContentLoaded', () => {
+      requireLogin('user'); // redirect kalau bukan user
+      const current = getCurrentUser();
+      document.getElementById('userBadge').innerText = current ? `${current.username} (${current.role})` : '';
+      document.getElementById('prayerForm').addEventListener('submit', userSubmitPrayer);
+      renderMyDoas();
+    });
+  </script>
+</body>
+</html>

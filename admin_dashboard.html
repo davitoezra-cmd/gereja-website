@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Admin Dashboard</h1>
+    <div>
+      <span id="adminBadge"></span>
+      <button class="btn small" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Pesan Penerima Doa</h2>
+      <div id="doa-message-list" class="message-list"></div>
+      <button class="btn" onclick="loadDoaMessages()">Refresh</button>
+    </section>
+
+    <section class="card">
+      <h2>Riwayat Login (Simulasi)</h2>
+      <table id="login-table">
+        <thead>
+          <tr><th>Username</th><th>Waktu</th><th>IP</th><th>Status</th><th>Aksi</th></tr>
+        </thead>
+        <tbody id="login-tbody"></tbody>
+      </table>
+      <button class="btn" onclick="loadLoginHistory()">Refresh Riwayat</button>
+    </section>
+
+    <section class="card">
+      <h2>Simulasi User</h2>
+      <div class="form-grid">
+        <input id="sim-login-username" placeholder="Username">
+        <input id="sim-login-ip" placeholder="IP address">
+        <select id="sim-login-status"><option>Berhasil</option><option>Gagal</option></select>
+        <button class="btn" onclick="simulateUserLogin()">Simulasi Login</button>
+      </div>
+
+      <h3 style="margin-top:12px;">Simulasi Kirim Doa</h3>
+      <div class="form-grid">
+        <input id="sim-doa-sender" placeholder="Pengirim">
+        <input id="sim-doa-content" placeholder="Isi doa">
+        <button class="btn" onclick="simulateSendDoa()">Kirim Doa (Simulasi)</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      requireLogin('admin'); // redirect kalau bukan admin
+      const current = getCurrentUser();
+      document.getElementById('adminBadge').innerText = current ? `${current.username} (${current.role})` : '';
+      loadDoaMessages();
+      loadLoginHistory();
+    });
+  </script>
+</body>
+</html>
